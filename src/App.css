@@ -1,0 +1,81 @@
+/* App.css - Essential styles for header spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.App {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Main content area - adjust based on header height */
+.main-content {
+  width: 100%;
+  margin-top: 90px; /* Default for desktop */
+  padding: 20px;
+  min-height: calc(100vh - 90px);
+}
+
+/* Responsive content spacing */
+@media (max-width: 1024px) {
+  .main-content {
+    margin-top: 85px;
+    min-height: calc(100vh - 85px);
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-top: 80px;
+    min-height: calc(100vh - 80px);
+    padding: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    margin-top: 75px;
+    min-height: calc(100vh - 75px);
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    margin-top: 70px;
+    min-height: calc(100vh - 70px);
+    padding: 10px;
+  }
+}
+
+/* Ensure no horizontal scroll */
+.container {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Loading states */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}

@@ -1,0 +1,572 @@
+/* Header */
+.header {
+  width: 100%;
+  background: linear-gradient(135deg, #381bdfff 0%, #3b19e5 100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 25px 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 0 0 20px 20px;
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Logo Styles */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 25px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+}
+
+.logo:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-icon {
+  color: #fff;
+  font-size: 40px;
+  animation: heartbeat s infinite;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  5% {
+    transform: scale(1.1);
+  }
+  10% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.15);
+  }
+  20% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logoHead {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  margin: 0;
+  line-height: 1;
+}
+
+.logo-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0;
+  margin-top: 2px;
+}
+
+/* Navigation Buttons */
+.buttons {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.nav-link {
+  text-decoration: none;
+}
+
+.buttons button {
+  background: transparent;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+}
+
+.buttons button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.buttons button:hover {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.buttons button:hover::before {
+  opacity: 1;
+}
+
+.buttons button i {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+/* Active state for current page */
+.buttons button.active {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Tooltip styles for desktop */
+.buttons button::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.buttons button:hover::after {
+  opacity: 1;
+  visibility: visible;
+  bottom: -35px;
+}
+
+/* Logo tooltip */
+.logo::after {
+  content: 'Go to Home';
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.logo:hover::after {
+  opacity: 1;
+  visibility: visible;
+  bottom: -30px;
+}
+
+/* Mobile Menu Toggle (Hidden by default) */
+.mobile-menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ===============================
+   RESPONSIVE DESIGN - MOBILE FIRST
+   =============================== */
+
+/* Tablet Devices (768px - 1024px) */
+@media (max-width: 1024px) {
+  .header {
+    padding: 15px 30px;
+  }
+  
+  .logo {
+    padding: 10px 20px;
+    gap: 12px;
+  }
+  
+  .logoHead {
+    font-size: 24px;
+  }
+  
+  .logo-subtitle {
+    font-size: 11px;
+  }
+  
+  .logo-icon {
+    font-size: 28px;
+  }
+  
+  .buttons {
+    gap: 20px;
+    padding: 6px 16px;
+  }
+  
+  .buttons button {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+    padding: 10px;
+  }
+}
+
+/* Small Tablets and Large Mobile (600px - 768px) */
+@media (max-width: 768px) {
+  .header {
+    padding: 12px 20px;
+    border-radius: 0 0 15px 15px;
+  }
+  
+  .logo {
+    padding: 8px 16px;
+    gap: 10px;
+  }
+  
+  .logoHead {
+    font-size: 22px;
+  }
+  
+  .logo-subtitle {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+  }
+  
+  .logo-icon {
+    font-size: 24px;
+  }
+  
+  .buttons {
+    gap: 15px;
+    padding: 5px 12px;
+  }
+  
+  .buttons button {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    padding: 8px;
+  }
+  
+  /* Hide tooltips on tablet */
+  .buttons button::after,
+  .logo::after {
+    display: none;
+  }
+}
+
+/* Mobile Devices (480px - 600px) */
+@media (max-width: 600px) {
+  .header {
+    padding: 10px 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .logo {
+    order: 1;
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 12px;
+  }
+  
+  .logo-container {
+    gap: 8px;
+  }
+  
+  .logoHead {
+    font-size: 20px;
+  }
+  
+  .logo-subtitle {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+  
+  .logo-icon {
+    font-size: 20px;
+  }
+  
+  .buttons {
+    order: 2;
+    flex: 1;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 4px 8px;
+    min-width: auto;
+  }
+  
+  .buttons button {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+    padding: 6px;
+  }
+}
+
+/* Small Mobile Devices (320px - 480px) */
+@media (max-width: 480px) {
+  .header {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  
+  .logo {
+    padding: 6px 10px;
+    gap: 6px;
+    min-width: 180px;
+  }
+  
+  .logoHead {
+    font-size: 18px;
+  }
+  
+  .logo-subtitle {
+    font-size: 8px;
+    letter-spacing: 0.3px;
+  }
+  
+  .logo-icon {
+    font-size: 18px;
+  }
+  
+  .buttons {
+    gap: 6px;
+    padding: 3px 6px;
+  }
+  
+  .buttons button {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+    padding: 5px;
+  }
+  
+  /* Reduce animation intensity on mobile */
+  .logo-icon {
+    animation: gentlePulse 3s infinite;
+  }
+  
+  @keyframes gentlePulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+}
+
+/* Extra Small Mobile Devices (below 320px) */
+@media (max-width: 320px) {
+  .header {
+    padding: 6px 8px;
+  }
+  
+  .logo {
+    padding: 5px 8px;
+    min-width: 160px;
+  }
+  
+  .logoHead {
+    font-size: 16px;
+  }
+  
+  .logo-subtitle {
+    font-size: 7px;
+  }
+  
+  .logo-icon {
+    font-size: 16px;
+  }
+  
+  .buttons {
+    gap: 4px;
+  }
+  
+  .buttons button {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+}
+
+/* Landscape Mode for Mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .header {
+    padding: 8px 20px;
+    position: relative;
+  }
+  
+  .logo {
+    padding: 6px 12px;
+  }
+  
+  .buttons {
+    gap: 10px;
+  }
+  
+  .buttons button {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+}
+
+/* High-DPI (Retina) Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .logo-icon {
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+  }
+  
+  .buttons button i {
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .logo-icon {
+    animation: none;
+  }
+  
+  .buttons button,
+  .logo {
+    transition: none;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .header {
+    border-bottom: 3px solid rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* Print Styles */
+@media print {
+  .header {
+    position: static;
+    background: #381bdfff;
+    box-shadow: none;
+    border-radius: 0;
+  }
+}
+/* Add to existing Header.css */
+.logout-btn {
+  background: transparent;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+}
+
+.logout-btn:hover {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 8px 25px rgba(220, 53, 69, 0.3);
+  background: rgba(220, 53, 69, 0.15);
+}
+
+.logout-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.logout-btn:hover::after {
+  opacity: 1;
+  visibility: visible;
+  bottom: -35px;
+}

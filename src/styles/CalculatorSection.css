@@ -1,0 +1,92 @@
+.calculator-section {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.calculator-section h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.calculator-section p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.calculator-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.calculator-card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  border: 2px solid transparent;
+  flex: 0 1 calc(50% - 25px); /* 2 cards per row with gap */
+  min-width: 280px; /* Minimum width for each card */
+  max-width: 400px; /* Maximum width for each card */
+}
+
+.calculator-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  border-color: #667eea;
+}
+
+.calculator-icon {
+  font-size: 2.5rem;
+  color: #667eea;
+  margin-bottom: 15px;
+}
+
+.calculator-card h3 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.calculator-card p {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.calculator-arrow {
+  color: #667eea;
+  font-size: 1.2rem;
+}
+
+.calculator-detail {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .calculator-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .calculator-card {
+    flex: 0 1 100%; /* Full width on mobile */
+    max-width: 400px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .calculator-card {
+    min-width: 250px;
+    padding: 20px 15px;
+  }
+}

@@ -1,0 +1,116 @@
+.reminder-container {
+  padding: 100px 20px 40px;
+  max-width: 1200px;
+  margin: 29px auto;
+  min-height: 100vh;
+}
+
+.reminder-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.reminder-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #343a40;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #381bdfff 0%, #2a149a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.reminder-subtitle {
+  font-size: 1.1rem;
+  color: #6c757d;
+  margin: 0;
+}
+
+.reminder-content {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.clock-section-wrapper {
+  position: sticky;
+  top: 120px;
+}
+
+.reminder-main-content {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-content {
+  text-align: center;
+  color: #6c757d;
+}
+
+.placeholder-content h3 {
+  color: #343a40;
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.placeholder-content p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .reminder-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .clock-section-wrapper {
+    position: static;
+    display: flex;
+    justify-content: center;
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .reminder-container {
+    padding: 90px 15px 30px;
+  }
+  
+  .reminder-title {
+    font-size: 2rem;
+  }
+  
+  .reminder-main-content {
+    padding: 25px;
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .reminder-container {
+    padding: 80px 10px 20px;
+  }
+  
+  .reminder-title {
+    font-size: 1.8rem;
+  }
+  
+  .reminder-main-content {
+    padding: 20px;
+    min-height: 250px;
+  }
+  
+  .placeholder-content h3 {
+    font-size: 1.3rem;
+  }
+}

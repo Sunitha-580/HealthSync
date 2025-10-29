@@ -1,0 +1,30 @@
+/* Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  align-items: center;
+  background-color: #e2e8f3ff;
+  border-radius: 10px;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  padding-top: 100px; 
+  
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding-top: 350px; /* More space for the taller header on mobile */
+  }
+}
